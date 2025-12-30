@@ -1,0 +1,34 @@
+ALGORİTMA Collatz_Rastgele_Sayi_Ureteci
+
+GİRDİLER:
+    - seed (Başlangıç tamsayısı)
+    - adet (Üretilecek sayı miktarı)
+
+ÇIKTILAR:
+    - rastgele_sayilar (Üretilen sayı listesi)
+
+BAŞLA
+    1. Liste 'rastgele_sayilar'ı boş oluştur.
+    2. 'mevcut_sayi' = seed
+    
+    3. DÖNGÜ ('rastgele_sayilar' uzunluğu < adet olduğu sürece):
+        
+        A. Collatz Mantığını Uygula:
+           EĞER (mevcut_sayi ÇİFT ise):
+               mevcut_sayi = mevcut_sayi / 2
+           DEĞİLSE (mevcut_sayi TEK ise):
+               mevcut_sayi = (3 * mevcut_sayi) + 1
+        
+        B. Rastgelelik Üret (Entropy Extraction):
+           uretilen_byte = mevcut_sayi MOD 256
+           'rastgele_sayilar' listesine 'uretilen_byte'ı EKLE
+        
+        C. Kısır Döngü Kontrolü (Loop Trap):
+           EĞER (mevcut_sayi == 1) İSE:
+               // 4-2-1 döngüsünden çıkmak için seed ve sayaç ile yeni sayı üret
+               mevcut_sayi = seed + (listenin uzunluğu) + 137
+    
+    4. DÖNGÜ BİTİR
+    
+    5. 'rastgele_sayilar' listesini ve Hex karşılıklarını YAZDIR.
+BİTİR
